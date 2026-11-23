@@ -1,0 +1,20 @@
+# /etc/nginx/sites-available/your-app file
+
+upstream node_servers {
+    # Replace these ports/IPs with where your Node.js servers are running
+    server 127.0.0.1:3000;
+    server 127.0.0.1:3001;
+
+    # Optional load balancing methods (defaults to round-robin):
+    # least_conn;  # Sends traffic to the server with the fewest active connections
+    # ip_hash;     # Ensures a specific client IP always reaches the same server
+}
+
+server {
+    listen 80;
+    server_name yourdomain.com www.yourdomain.com; # Replace with your domain or IP
+
+    location / {
+	proxy_pass http://node_servers;
+    }
+}

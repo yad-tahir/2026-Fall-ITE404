@@ -1,0 +1,8 @@
+* Backend Performance Optimization
+
+- [X] Recap - Previous Week
+- [X] Performance Optimization
+- [X] Reducing TCP connections needs
+- [X] Prefetching data
+- [X] Loading Balancing
+- [X] Content Delivery Networks
